@@ -1,5 +1,6 @@
 # devtools (development version)
 
+* `submit_cran()` writes `CRAN-SUBMISSION` with one line per field, whatever the console width: in a console narrower than about 50 columns the SHA was wrapped onto a continuation line, which tools reading the file line by line missed (@pedrobtz, #2716).
 * `test_coverage()` and `test_coverage_active_file()` no longer need DT for HTML reports with covr 4.0.0 or later, whose reports don't use it (@jimhester, #2712).
 * `test_active_file()` and `test_coverage_active_file()` now find the tests of Rust files in `src/rust/src/`, e.g. `test-lib.R` for `lib.rs`. With covr 4.0.0, `test_coverage_active_file()` also reports their coverage (@jimhester, #2711).
 * `submit_cran()` gives a more informative error when the CRAN submission form can't be used, suggesting that the user consult <https://cran.r-project.org> to see if there's a CRAN closure (#2700).

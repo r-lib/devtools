@@ -382,7 +382,8 @@ flag_release <- function(pkg = ".") {
     SHA = sha
   )
 
-  write.dcf(dat, file = path(pkg$path, "CRAN-SUBMISSION"))
+  # `width = Inf`: one line per field, whatever the console width (#2716)
+  write.dcf(dat, file = path(pkg$path, "CRAN-SUBMISSION"), width = Inf)
   usethis::use_build_ignore("CRAN-SUBMISSION")
 }
 
